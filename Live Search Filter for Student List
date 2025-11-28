@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Student Search Filter</title>
+    <style>
+        /* Optional basic styling for better presentation */
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        #searchInput {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        #studentList {
+            list-style: none;
+            padding: 0;
+        }
+        #studentList li {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            background-color: #f9f9f9;
+            margin-bottom: 5px;
+            border-radius: 4px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Live Student Search 🧑‍🎓</h1>
+
+    <input type="text" id="searchInput" placeholder="Search students by name or roll number...">
+
+    <ul id="studentList">
+        <li data-name="Alice Johnson" data-roll="101">Alice Johnson (Roll: 101)</li>
+        <li data-name="Bob Smith" data-roll="102">Bob Smith (Roll: 102)</li>
+        <li data-name="Charlie Brown" data-roll="103">Charlie Brown (Roll: 103)</li>
+        <li data-name="David Lee" data-roll="104">David Lee (Roll: 104)</li>
+        <li data-name="Eve Davis" data-roll="105">Eve Davis (Roll: 105)</li>
+        <li data-name="Frank White" data-roll="106">Frank White (Roll: 106)</li>
+        <li data-name="Grace Miller" data-roll="107">Grace Miller (Roll: 107)</li>
+        <li data-name="Henry Wilson" data-roll="108">Henry Wilson (Roll: 108)</li>
+        </ul>
+
+    <script>
+        // Get the input and list elements
+        const searchInput = document.getElementById('searchInput');
+        const studentList = document.getElementById('studentList');
+        const listItems = studentList.getElementsByTagName('li');
+
+        // Function to perform the filtering
+        function filterStudents() {
+            // Get the current value and convert it to lowercase for case-insensitive search
+            const filter = searchInput.value.toLowerCase();
+
+            // Loop through all list items
+            for (let i = 0; i < listItems.length; i++) {
+                const li = listItems[i];
+
+                // Get the data attributes which contain the name and roll number
+                const name = li.getAttribute('data-name').toLowerCase();
+                const roll = li.getAttribute('data-roll').toLowerCase();
+                
+                // Check if the search term is found in EITHER the name OR the roll number
+                if (name.includes(filter) || roll.includes(filter)) {
+                    // Show the item
+                    li.classList.remove('hidden');
+                } else {
+                    // Hide the item
+                    li.classList.add('hidden');
+                }
+            }
+        }
+
+        // Attach the 'input' event listener to the search box.
+        // The 'input' event fires immediately when the value of an element changes.
+        searchInput.addEventListener('input', filterStudents);
+
+    </script>
+
+</body>
+</html>
